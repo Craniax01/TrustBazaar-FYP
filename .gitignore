@@ -1,0 +1,22 @@
+# Python virtual environment
+env/
+venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Local SQLite database
+db.sqlite3
+
+# Secrets (database password, Khalti key)
+.env
+
+# React / Node
+node_modules/
+dist/
+
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db
