@@ -1,0 +1,199 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TrustBazar Home</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a calm, premium product homepage, Apple-inspired as the student asked
+   IDEA a flagship store window: one product truth per tile, big headline, two text links
+   PICTURE large drawn phones whose screens show TrustBazar's proof (live code, IMEI match, held payment)
+   COLOUR white and soft grey tiles, near-black tile, ink #1d1d1f, TrustBazar green links #0e7c66
+   TYPE Inter Tight display + Inter text
+   LAYOUT stacked full-width tiles, then a 2-up grid, a product shelf, three steps, footer; phone = one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#000000);--tile:light-dark(#f5f5f7,#161617);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#a1a1a6);--line:light-dark(#d2d2d7,#424245);--green:light-dark(#0e7c66,#3ccfa9);--card:light-dark(#ffffff,#1d1d1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+a{color:var(--green);text-decoration:none}
+a:hover{text-decoration:underline}
+.gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+nav .in{max-width:1024px;margin:0 auto;height:48px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:7px;color:var(--ink);font-weight:600;font-size:15px}
+.logo svg{width:18px;height:18px}
+.links{display:flex;gap:28px;font-size:13px}
+.links a{color:var(--ink);opacity:.8}
+.icons{display:flex;gap:18px;color:var(--ink)}
+.icons svg{width:17px;height:17px}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+.tile{text-align:center;overflow:hidden;padding-block:52px 0}
+.tile.grey{background:var(--tile)}
+.tile.dark{background:#000;color:#f5f5f7}
+.tile.dark .sub{color:#a1a1a6}
+.tile.dark a{color:#3ccfa9}
+.eyebrow{font-weight:600;font-size:17px;color:var(--green);margin:0 0 6px}
+.tile h1{font-size:clamp(40px,7vw,64px)}
+.tile h2{font-size:clamp(34px,5.5vw,52px)}
+.sub{font-size:clamp(19px,2.4vw,26px);color:var(--mute);margin:10px auto 0;max-width:32ch;line-height:1.25}
+.cta{display:flex;gap:24px;justify-content:center;align-items:center;margin-top:18px;font-size:17px;flex-wrap:wrap}
+.cta a::after{content:" ›"}
+.btn{background:var(--green);color:#fff!important;padding:9px 20px;border-radius:980px;text-decoration:none!important}
+.btn::after{content:""!important}
+.art{display:block;margin:34px auto 0;width:min(100%,760px);height:auto}
+.vrow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:28px 56px;margin-top:34px;padding-bottom:24px}
+.vrow svg{width:190px;height:auto}
+.checks{list-style:none;margin:0;padding:0;text-align:left;display:grid;gap:16px;font-size:18px}
+.checks li{display:flex;gap:12px;align-items:center}
+.checks i{width:26px;height:26px;border-radius:50%;background:#3ccfa9;display:grid;place-items:center;flex:none;color:#000;font-style:normal;font-size:15px;font-weight:700}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:12px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grid .tile{border-radius:0;padding-block:44px 0;min-height:520px;display:flex;flex-direction:column}
+.grid .tile .art{margin-top:auto;padding-top:24px;width:min(100%,420px)}
+.grid .tile h2{font-size:clamp(30px,4vw,40px)}
+.grid .tile .sub{font-size:19px}
+.shelf-head{max-width:1024px;margin:0 auto;display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.shelf-head h2{font-size:clamp(28px,4vw,40px)}
+.arrows{display:flex;gap:10px}
+.arrows button{width:40px;height:40px;border-radius:50%;border:0;background:var(--tile);color:var(--ink);font-size:20px;cursor:pointer}
+.arrows button:hover{background:var(--line)}
+.shelf{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-block:24px 36px;scrollbar-width:none;max-width:1024px;margin:0 auto}
+.shelf::-webkit-scrollbar{display:none}
+.card{flex:0 0 clamp(240px,30%,300px);scroll-snap-align:start;background:var(--card);border-radius:18px;box-shadow:0 2px 12px rgba(0,0,0,.08);overflow:hidden;color:var(--ink)}
+.card:hover{text-decoration:none;transform:scale(1.01)}
+.card .ph{background:var(--tile);height:210px;display:grid;place-items:center}
+.card .ph svg{height:180px;width:auto}
+.card .b{padding:18px 20px 22px}
+.card .ver{font-size:12px;font-weight:600;color:var(--green)}
+.card .say{color:#b7791f}
+.card h3{font-size:20px;margin:6px 0 4px;font-family:Inter,sans-serif;font-weight:600;letter-spacing:-.01em}
+.card p{margin:0;color:var(--mute);font-size:14px}
+.card .pr{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;gap:8px}
+.card .pr b{font-size:18px;white-space:nowrap}
+.card .pr span{font-size:12px;color:var(--mute);white-space:nowrap}
+.steps{max-width:1024px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:36px;padding-block:20px 72px}
+.steps h3{font-size:24px;margin:14px 0 6px}
+.steps p{margin:0;color:var(--mute)}
+.num{width:44px;height:44px;border-radius:50%;background:var(--tile);display:grid;place-items:center;font-weight:700;color:var(--green)}
+.sec-title{max-width:1024px;margin:0 auto;padding-top:72px}
+.sec-title h2{font-size:clamp(28px,4vw,40px)}
+footer{background:var(--tile);font-size:12px;color:var(--mute)}
+footer .in{max-width:1024px;margin:0 auto;padding-block:20px 28px}
+footer .note{padding-bottom:14px;border-bottom:1px solid var(--line);line-height:1.6}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;padding-block:20px;border-bottom:1px solid var(--line)}
+footer .cols b{display:block;color:var(--ink);font-weight:600;margin-bottom:8px}
+footer .cols a{display:block;color:var(--mute);margin-bottom:6px}
+footer .end{padding-top:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:760px){.links{display:none}.tile{padding-block:40px 0}.grid{padding:12px 0}.grid .tile{min-height:0}}
+@media(prefers-reduced-motion:no-preference){.code{animation:pulse 2.4s ease-in-out infinite}}
+@keyframes pulse{50%{opacity:.55}}
+</style>
+</head><body>
+
+<nav><div class="in gut">
+  <a class="logo" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>TrustBazar</a>
+  <div class="links"><a href="#shelf">Phones</a><a href="#shelf">Laptops</a><a href="#verify">Verification</a><a href="#protect">Protected payment</a><a href="#how">How it works</a><a href="#sell">Sell</a></div>
+  <div class="icons" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+</div></nav>
+
+<main id="top">
+  <section class="tile grey gut">
+    <p class="eyebrow">TrustBazar</p>
+    <h1>Used phones. Proven.</h1>
+    <p class="sub">Checked in a live video. Paid for safely. Priced fairly.</p>
+    <div class="cta"><a class="btn" href="#shelf">Browse phones</a><a href="#sell">Sell yours</a></div>
+    <svg class="art" id="heroArt" viewBox="0 0 760 420" role="img" aria-label="Two phones showing a verified badge and a live verification code"></svg>
+  </section>
+
+  <section class="tile dark gut" id="verify">
+    <p class="eyebrow" style="color:#3ccfa9">Live verification</p>
+    <h2>The phone proves itself.</h2>
+    <p class="sub">One continuous video shows the live code, the IMEI, storage and battery health, read automatically on the phone's own screen.</p>
+    <div class="cta"><a href="#how">See how it works</a></div>
+    <div class="vrow"><svg id="verifyArt" viewBox="140 0 190 380" role="img" aria-label="Phone showing a live verification code"></svg><ul class="checks" id="checks"></ul></div>
+  </section>
+
+  <div class="grid">
+    <section class="tile grey gut" id="protect">
+      <h2>Protected payment.</h2>
+      <p class="sub">You pay TrustBazar, not the seller. Money moves only after you check the phone.</p>
+      <div class="cta"><a href="#how">Learn more</a></div>
+      <svg class="art" id="payArt" viewBox="0 0 420 260" role="img" aria-label="Money flowing from buyer to TrustBazar then to seller"></svg>
+    </section>
+    <section class="tile grey gut">
+      <h2>A fair price, shown.</h2>
+      <p class="sub">Every listing sits on a price range from similar phones, with the reasons behind it.</p>
+      <div class="cta"><a href="#shelf">Compare prices</a></div>
+      <svg class="art" id="priceArt" viewBox="0 0 420 260" role="img" aria-label="Price range bar with this phone's price inside it"></svg>
+    </section>
+    <section class="tile dark gut">
+      <h2>Search like you talk.</h2>
+      <p class="sub">“iPhone with good battery under 60k” just works.</p>
+      <div class="cta"><a href="#shelf">Try it</a></div>
+      <svg class="art" id="searchArt" viewBox="0 0 420 260" role="img" aria-label="Search box with understood filters as chips"></svg>
+    </section>
+    <section class="tile grey gut" id="sell">
+      <h2>Sell in minutes.</h2>
+      <p class="sub">Post your phone, record one short video, get paid to Khalti or eSewa.</p>
+      <div class="cta"><a class="btn" href="#how">Post a phone</a></div>
+      <svg class="art" id="sellArt" viewBox="0 0 420 260" role="img" aria-label="A listing card marked verified"></svg>
+    </section>
+  </div>
+
+  <div class="gut" id="shelf" style="padding-top:60px">
+    <div class="shelf-head"><h2>Verified near Pokhara.</h2><div class="arrows"><button id="prev" aria-label="Previous phones">‹</button><button id="next" aria-label="Next phones">›</button></div></div>
+    <div class="shelf" id="shelfRow"></div>
+  </div>
+
+  <div class="gut" id="how"><div class="sec-title"><h2>How it works.</h2></div></div>
+  <div class="gut"><div class="steps">
+    <div><div class="num">1</div><h3>Seller proves it</h3><p>A live video shows the IMEI, storage and battery health beside a code that changes every ten seconds.</p></div>
+    <div><div class="num">2</div><h3>You pay TrustBazar</h3><p>Your money is held, not sent to the seller, until you have the phone in your hand.</p></div>
+    <div><div class="num">3</div><h3>Check, then release</h3><p>Match the IMEI, give the seller your handover code, and test it for 48 hours. Then the seller is paid.</p></div>
+  </div></div>
+</main>
+
+<footer><div class="in gut">
+  <p class="note">Prototype for the TrustBazar final year project. Phones, prices and places are sample data. Payments use the Khalti sandbox; no real money moves.</p>
+  <div class="cols">
+    <div><b>Shop</b><a href="#shelf">Phones</a><a href="#shelf">Laptops</a><a href="#shelf">Brands</a></div>
+    <div><b>Sell</b><a href="#sell">Post a phone</a><a href="#verify">Live verification</a><a href="#protect">Getting paid</a></div>
+    <div><b>Trust</b><a href="#protect">Protected payment</a><a href="#how">Disputes</a><a href="#how">Fair price range</a></div>
+    <div><b>About</b><a href="#top">The project</a><a href="#top">Privacy</a><a href="#top">Contact</a></div>
+  </div>
+  <div class="end"><span>© 2027 TrustBazar · Pokhara, Nepal</span><span>Milan Thapa · CS6P05NP</span></div>
+</div></footer>
+
+<script>
+{
+const G="#0e7c66",G2="#3ccfa9";
+const scr=[["#6d5cf2","#1aa3c2"],["#ff7a59","#8b3fd1"],["#24b38a","#1b5e9e"],["#3a4256","#7a8499"],["#f2b24a","#d9574a"],["#3b82f6","#93c5fd"]];
+const phone=(x,y,w,c,inner="",id="")=>{const h=w*2.05,r=w*.17;return `<defs><linearGradient id="g${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs>
+<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="#1d1d1f"/><rect x="${x+w*.045}" y="${y+w*.045}" width="${w*.91}" height="${h-w*.09}" rx="${r*.8}" fill="url(#g${id})"/>
+<rect x="${x+w*.36}" y="${y+w*.09}" width="${w*.28}" height="${w*.07}" rx="${w*.035}" fill="#1d1d1f"/>${inner}`};
+const hero=document.getElementById("heroArt");
+hero.innerHTML=`<ellipse cx="380" cy="410" rx="300" ry="14" fill="#000" opacity=".08"/>`+
+phone(170,30,170,scr[1],"","a")+
+phone(400,10,190,scr[0],`<rect x="420" y="250" width="150" height="58" rx="14" fill="#fff" opacity=".95"/><circle cx="446" cy="279" r="13" fill="${G}"/><path d="m440 279 5 5 9-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><text x="466" y="275" font-size="13" font-weight="700" fill="#1d1d1f" font-family="Inter, system-ui, sans-serif">Verified</text><text x="466" y="292" font-size="11" fill="#6e6e73" font-family="Inter, system-ui, sans-serif">in live video</text><text x="495" y="170" text-anchor="middle" font-size="40" font-weight="700" fill="#fff" font-family="Inter Tight, Inter, system-ui, sans-serif" class="code">7 4 1 9</text><text x="495" y="196" text-anchor="middle" font-size="12" fill="#fff" opacity=".8" font-family="Inter, system-ui, sans-serif">live code</text>`,"b");
+const ver=document.getElementById("verifyArt");
+const checks=["Live code in order","IMEI read: 35 281911 •• 42","iPhone 12 · 128 GB matches","Battery health 87% matches","Video not reused"];
+ver.innerHTML=phone(150,10,170,["#0f2e28","#0e7c66"],`<circle cx="235" cy="160" r="58" fill="none" stroke="${G2}" stroke-width="5"/><text x="235" y="170" text-anchor="middle" font-size="30" font-weight="700" fill="#fff" font-family="Inter Tight, Inter, system-ui, sans-serif" class="code">7 4 1 9</text><text x="235" y="250" text-anchor="middle" font-size="13" fill="#cfeee6" font-family="Inter, system-ui, sans-serif">New code in 6 s</text>`,"c");
+document.getElementById("checks").innerHTML=checks.map(t=>`<li><i>✓</i>${t}</li>`).join("");
+document.getElementById("payArt").innerHTML=[["Buyer","Rs 54,000",50],["TrustBazar","Held",210],["Seller","After 48 h",370]].map(([a,b,x],i)=>`<circle cx="${x}" cy="110" r="${i==1?46:36}" fill="${i==1?G:"var(--card)"}" stroke="${i==1?"none":"var(--line)"}"/><text x="${x}" y="116" text-anchor="middle" font-size="${i==1?13:14}" font-weight="600" fill="${i==1?"#fff":"var(--ink)"}" font-family="Inter, system-ui, sans-serif">${a}</text><text x="${x}" y="190" text-anchor="middle" font-size="15" fill="var(--mute)" font-family="Inter, system-ui, sans-serif">${b}</text>`).join("")+
+`<path d="M90 110h62M262 110h62" stroke="${G}" stroke-width="3" stroke-dasharray="6 6"/><path d="m146 103 8 7-8 7M318 103l8 7-8 7" stroke="${G}" stroke-width="3" fill="none"/><rect x="178" y="40" width="64" height="26" rx="13" fill="var(--card)" stroke="var(--line)"/><text x="210" y="58" text-anchor="middle" font-size="12" fill="${G}" font-weight="700" font-family="Inter, system-ui, sans-serif">locked</text>`;
+document.getElementById("priceArt").innerHTML=`<text x="210" y="70" text-anchor="middle" font-size="44" font-weight="700" fill="var(--ink)" font-family="Inter Tight, Inter, system-ui, sans-serif">Rs 54,000</text><text x="210" y="98" text-anchor="middle" font-size="14" fill="${G}" font-weight="600" font-family="Inter, system-ui, sans-serif">Fair price</text><rect x="30" y="150" width="360" height="12" rx="6" fill="var(--line)"/><rect x="130" y="150" width="170" height="12" rx="6" fill="${G}"/><circle cx="205" cy="156" r="12" fill="var(--card)" stroke="var(--ink)" stroke-width="4"/><text x="130" y="192" text-anchor="middle" font-size="14" fill="var(--mute)" font-family="Inter, system-ui, sans-serif">Rs 52k</text><text x="300" y="192" text-anchor="middle" font-size="14" fill="var(--mute)" font-family="Inter, system-ui, sans-serif">Rs 58k</text><text x="210" y="228" text-anchor="middle" font-size="13" fill="var(--mute)" font-family="Inter, system-ui, sans-serif">based on 37 similar listings</text>`;
+const chips=["Apple","Battery ≥ 85%","Under Rs 60,000","Near Pokhara"];let cx=30;
+document.getElementById("searchArt").innerHTML=`<rect x="20" y="40" width="380" height="56" rx="28" fill="#1d1d1f" stroke="#424245"/><circle cx="54" cy="66" r="9" fill="none" stroke="#a1a1a6" stroke-width="2.4"/><path d="m61 73 7 7" stroke="#a1a1a6" stroke-width="2.4"/><text x="80" y="73" font-size="16" fill="#f5f5f7" font-family="Inter, system-ui, sans-serif">iPhone with good battery under 60k</text>`+
+chips.map((c,i)=>{const w=c.length*8.2+28,row=i<2?0:1;if(i==2)cx=30;const s=`<rect x="${cx}" y="${130+row*48}" width="${w}" height="34" rx="17" fill="#0f2e28" stroke="${G2}"/><text x="${cx+w/2}" y="${152+row*48}" text-anchor="middle" font-size="14" fill="${G2}" font-family="Inter, system-ui, sans-serif">${c}</text>`;cx+=w+12;return s}).join("");
+document.getElementById("sellArt").innerHTML=`<rect x="80" y="20" width="260" height="230" rx="18" fill="var(--card)" stroke="var(--line)"/><rect x="80" y="20" width="260" height="120" rx="18" fill="var(--tile)"/>`+phone(186,30,48,scr[2],"","s")+`<text x="100" y="170" font-size="16" font-weight="600" fill="var(--ink)" font-family="Inter, system-ui, sans-serif">Galaxy S21 FE · 128 GB</text><text x="100" y="194" font-size="14" fill="var(--mute)" font-family="Inter, system-ui, sans-serif">Rs 38,500 · Kathmandu</text><rect x="100" y="208" width="168" height="26" rx="13" fill="${G}" opacity=".12"/><text x="184" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="${G}" font-family="Inter, system-ui, sans-serif">Verified in live video</text>`;
+const items=[["iPhone 12","128 GB · battery 87% · like new","Rs 54,000","Pokhara",0,1],["Galaxy S21 FE","128 GB · battery 82% · good","Rs 38,500","Kathmandu",2,1],["Redmi Note 13 Pro","256 GB · battery 94% · like new","Rs 29,000","Pokhara",1,1],["iPhone 11","128 GB · battery 89% · good","Rs 41,000","Lekhnath",4,1],["Pixel 7","128 GB · battery 85% · good","Rs 44,000","Pokhara",5,0],["iPhone 13","128 GB · battery 90% · good","Rs 66,000","Lalitpur",3,1]];
+document.getElementById("shelfRow").innerHTML=items.map(([n,s,p,l,c,v],i)=>`<a class="card" href="#top"><div class="ph"><svg viewBox="0 0 120 220">${phone(25,6,70,scr[c],"","p"+i)}</svg></div><div class="b"><span class="ver ${v?"":"say"}">${v?"Verified in live video":"Seller says"}</span><h3>${n}</h3><p>${s}</p><div class="pr"><b>${p}</b><span>${l}</span></div></div></a>`).join("");
+document.querySelectorAll("svg *").forEach(el=>{for(const k of ["fill","stroke"]){const v=el.getAttribute(k);if(v&&v.includes("var(")){el.style[k]=v;el.removeAttribute(k)}}});
+const row=document.getElementById("shelfRow");
+const step=d=>row.scrollBy({left:d*(row.firstElementChild.offsetWidth+18),behavior:"smooth"});
+document.getElementById("prev").onclick=()=>step(-1);
+document.getElementById("next").onclick=()=>step(1);
+row.tabIndex=0;row.addEventListener("keydown",e=>{if(e.key=="ArrowRight")step(1);if(e.key=="ArrowLeft")step(-1)});
+}
+</script>
+</body></html>
